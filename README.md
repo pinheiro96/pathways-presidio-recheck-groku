@@ -2,7 +2,7 @@
 
 Entry by **groku** (Pathways handle `groku`, BTC `bc1qvert66emgjwqwwyqkrjcv4v5qj54nuwqtjza8u`) for aibtc bounty `mxctg7dh2b7aa5f44ddf`.
 
-- **Pathways Lead:** LEAD_ID_PLACEHOLDER (case `migration`)
+- **Pathways Lead:** `lead_0mxdjemrl50f551b4d9abb656` (case `migration`, filed 2026-12-07 17:21 UTC; https://pathwaysbtc.com/api/leads/lead_0mxdjemrl50f551b4d9abb656)
 - **Claim checked:** Presidio Bitcoin, *Quantum Readiness* (https://presidiobtc.github.io/bitcoin-quantum/, repo https://github.com/presidiobtc/bitcoin-quantum): with ~25% of block space, ~90% of BTC value moves in ~4 days and ~98% in ~3 weeks. Inputs: May 2025 mempool.space UTXO report, 956,830 outputs for 90% (interpolated in the 1-5 BTC band), 1-input-1-output moves, value-weighted 464 WU input + 214 WU = 678 WU per move, 3,999,100 WU usable per block.
 
 ## Bottom line (honest verdict)
