@@ -1,0 +1,24 @@
+
+== 90% set at 965000 (sample 1500 of 770,193), checked against tip 979171 (97.44 days by block timestamps) ==
+spent since 965000: 202/1500 = 13.5% (95% CI 11.8-15.3%) -> ~103,719 outputs (91,130-117,746), ~1,064/day with no migration lane
+value-weighted: 15.0% of the set's BTC moved (bootstrap 95% CI 8.1-24.2%)
+   created 0-1y before 965000: n=427, 31.4% spent since, 31.1% of sample value
+   created 1-3y before 965000: n=338, 12.4% spent since, 22.4% of sample value
+   created 3-5y before 965000: n=217, 5.5% spent since, 8.5% of sample value
+   created 5-10y before 965000: n=290, 4.5% spent since, 10.7% of sample value
+   created 10-99y before 965000: n=228, 0.4% spent since, 27.4% of sample value
+still unspent: 1298; keys already public (script type or address spent before): 257 = 19.8% (CI 17.7-22.1%), 35.5% of unspent value; structural 76
+exposed AND untouched >=5 years at 965000: 140 sample outputs, 22.5% of the set's sampled BTC
+spend heights (min/q1/median/q3/max): [965005.0, 967795.5, 971675.5, 976009.0, 979160.0]
+
+== 90-98% band at 965000 (sample 1000 of 5,173,584), checked against tip 979171 (97.44 days by block timestamps) ==
+spent since 965000: 87/1000 = 8.7% (95% CI 7.1-10.6%) -> ~450,102 outputs (367,708-548,849), ~4,619/day with no migration lane
+value-weighted: 9.3% of the set's BTC moved (bootstrap 95% CI 7.0-11.9%)
+   created 0-1y before 965000: n=216, 22.7% spent since, 22.1% of sample value
+   created 1-3y before 965000: n=252, 7.1% spent since, 25.0% of sample value
+   created 3-5y before 965000: n=185, 3.2% spent since, 18.7% of sample value
+   created 5-10y before 965000: n=233, 5.6% spent since, 23.1% of sample value
+   created 10-99y before 965000: n=114, 0.9% spent since, 11.0% of sample value
+still unspent: 913; keys already public (script type or address spent before): 156 = 17.1% (CI 14.8-19.7%), 16.2% of unspent value; structural 13
+exposed AND untouched >=5 years at 965000: 59 sample outputs, 5.7% of the set's sampled BTC
+spend heights (min/q1/median/q3/max): [965002.0, 969051.5, 971504.0, 976040.0, 979128.0]

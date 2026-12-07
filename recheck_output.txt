@@ -1,0 +1,89 @@
+== 0. Reproduce Presidio's arithmetic ==
+value-weighted input = 464.1 WU (their ~464); + 214 fixed = 678.1 WU (their ~678); tx/block = 5898.4 (their ~5,898)
+    956,830 outputs (90%): 1.13 d at 100%, 4.51 d at 25%
+  5,267,653 outputs (97.75%): 6.20 d at 100%, 24.81 d at 25%
+
+== 1. Load dump ==
+dump tip.bin: 165,734,792 outputs, 20,077,898.0089 BTC, height 965000
+issued subsidy through 965000 (excl. genesis) = 20,078,075.0000 BTC; dump holds 20,077,898.0089 BTC -> 176.9911 BTC of provably-unclaimed/unspendable difference (0.0009% of issuance)
+  class p2pkh            44,326,257 outputs   4,569,818.45 BTC
+  class p2sh             12,013,694 outputs   3,829,454.18 BTC
+  class p2pk                 45,068 outputs   1,715,719.12 BTC
+  class p2wpkh           49,611,252 outputs   8,251,416.58 BTC
+  class p2wsh             2,785,680 outputs   1,488,403.71 BTC
+  class p2tr             54,193,784 outputs     220,397.61 BTC
+  class p2a                       1 outputs           0.00 BTC
+  class bare-multisig     2,642,752 outputs          70.25 BTC
+  class witness-other       104,784 outputs           0.53 BTC
+  class other                11,520 outputs       2,617.58 BTC
+90% of value: 770,193 outputs; smallest = 1.22161928 BTC (122,161,928 sats); ties at cut value: 1
+97.75% of value: 5,378,633 outputs; smallest = 0.09791348 BTC (9,791,348 sats); ties at cut value: 1
+98% of value: 5,943,777 outputs; smallest = 0.08000000 BTC (8,000,000 sats); ties at cut value: 16,246
+  (denominator = issued supply instead: 90% -> 770,323 outputs)
+  (denominator = issued supply instead: 98% -> 5,945,946 outputs)
+
+== 2(a). Concentration, composition, structural key exposure ==
+-- 90% set: 770,193 outputs, 18,070,108.92 BTC
+     p2pkh              183,582 outputs ( 23.8%)   4,059,941.98 BTC ( 22.5%)
+     p2sh               151,206 outputs ( 19.6%)   3,493,645.11 BTC ( 19.3%)
+     p2pk                34,270 outputs (  4.4%)   1,715,548.91 BTC (  9.5%)
+     p2wpkh             359,408 outputs ( 46.7%)   7,166,805.86 BTC ( 39.7%)
+     p2wsh               28,670 outputs (  3.7%)   1,441,966.39 BTC (  8.0%)
+     p2tr                13,031 outputs (  1.7%)     189,581.59 BTC (  1.0%)
+     bare-multisig            2 outputs (  0.0%)           3.49 BTC (  0.0%)
+     other                   24 outputs (  0.0%)       2,615.61 BTC (  0.0%)
+-- 98% set: 5,943,777 outputs, 19,676,340.06 BTC
+     p2pkh            1,438,850 outputs ( 24.2%)   4,454,376.64 BTC ( 22.6%)
+     p2sh             1,004,988 outputs ( 16.9%)   3,779,914.09 BTC ( 19.2%)
+     p2pk                34,675 outputs (  0.6%)   1,715,693.07 BTC (  8.7%)
+     p2wpkh           3,229,642 outputs ( 54.3%)   8,028,419.55 BTC ( 40.8%)
+     p2wsh              146,307 outputs (  2.5%)   1,482,172.29 BTC (  7.5%)
+     p2tr                89,250 outputs (  1.5%)     213,134.27 BTC (  1.1%)
+     bare-multisig           39 outputs (  0.0%)          13.34 BTC (  0.0%)
+     other                   26 outputs (  0.0%)       2,616.81 BTC (  0.0%)
+keys public by script type (P2PK + P2TR + bare multisig) in 90% set: 47,303 outputs (6.1%), 1,905,133.98 BTC
+keys public by script type (P2PK + P2TR + bare multisig) in 98% set: 123,964 outputs (2.1%), 1,928,840.68 BTC
+
+== 2(c). Throughput ==
+[    90]     770,193 outputs, 637,162 distinct scripts (max 4,700 outputs on one script), avg input 418.0 WU, avg 1-in-1-out tx 632.0 WU
+          days @100% / @25%:  Presidio 678WU x count 0.91/3.63 | class-weighted no batching 0.85/3.38 | 10-input batches 0.59/2.35 | same-script sweeps (637,171 tx) 0.80/3.18 | inputs-only floor 0.56/2.24
+[ 97.75]   5,378,633 outputs, 4,301,828 distinct scripts (max 4,700 outputs on one script), avg input 403.9 WU, avg 1-in-1-out tx 617.9 WU
+          days @100% / @25%:  Presidio 678WU x count 6.33/25.33 | class-weighted no batching 5.77/23.09 | 10-input batches 3.97/15.89 | same-script sweeps (4,301,880 tx) 5.37/21.49 | inputs-only floor 3.77/15.09
+[    98]   5,943,777 outputs, 4,739,042 distinct scripts (max 5,045 outputs on one script), avg input 402.3 WU, avg 1-in-1-out tx 616.3 WU
+          days @100% / @25%:  Presidio 678WU x count 7.00/27.99 | class-weighted no batching 6.36/25.44 | 10-input batches 4.37/17.49 | same-script sweeps (4,739,098 tx) 5.91/23.65 | inputs-only floor 4.15/16.61
+[tail98] 159,791,015 outputs, avg input 374.0 WU | days @100%/@25%: no batching 163.16/652.64 | 10-input batches 109.72/438.87 | floor 103.78/415.12
+sensitivity P2SH=364 WU: 90% -> 0.79 d @100%, 3.18 d @25% (no batching)
+sensitivity P2SH=364 WU: 98% -> 6.02 d @100%, 24.07 d @25% (no batching)
+
+== 2(b). PQ spend of the P2MR destination (BIP-360 v0.12.1; depth-0 trees are anyone-can-spend, so use depth>=1) ==
+ML-DSA-44 (FIPS 204): pk 1,312 B, sig 2,420 B: witness 3,777 B, 1-in-1-out spend 4,155 WU (1,038.8 vB) = 6.1x Presidio's 678 WU move
+ML-DSA-44 (FIPS 204): pk 1,312 B, sig 2,420 B + Schnorr half: witness 3,877 B, 1-in-1-out spend 4,255 WU (1,063.8 vB) = 6.3x Presidio's 678 WU move
+SLH-DSA-SHA2-128s (FIPS 205): pk 32 B, sig 7,856 B: witness 7,929 B, 1-in-1-out spend 8,307 WU (2,076.8 vB) = 12.3x Presidio's 678 WU move
+SLH-DSA-SHA2-128s (FIPS 205): pk 32 B, sig 7,856 B + Schnorr half: witness 8,029 B, 1-in-1-out spend 8,407 WU (2,101.8 vB) = 12.4x Presidio's 678 WU move
+check vs BIP-360's own example: depth-1 leaf with 32-B key + 64-B Schnorr: witness = 135 B (BIP text: 135)
+   second wave: if every 90%-set output later spends once with ML-DSA-44: 5.6 d at 100%, 22.2 d at 25% (1-in-1-out)
+   second wave: if every 98%-set output later spends once with ML-DSA-44: 42.9 d at 100%, 171.5 d at 25% (1-in-1-out)
+   second wave: if every 90%-set output later spends once with SLH-DSA-SHA2-128s: 11.1 d at 100%, 44.4 d at 25% (1-in-1-out)
+   second wave: if every 98%-set output later spends once with SLH-DSA-SHA2-128s: 85.7 d at 100%, 343.0 d at 25% (1-in-1-out)
+
+== 2(d). Tail & age ==
+tail after the 98% set: 159,791,015 outputs (96.41% of all outputs), 401,557.95 BTC (2.00% of value); unbatched 163.2 d @100% / 652.6 d @25%; 10-input batches 109.7/438.9
+  tail outputs whose value is below the cost of merely adding them as inputs at 1 sat/vB: 1,484,810 (0.9% of tail)
+  tail outputs whose value is below the cost of merely adding them as inputs at 5 sat/vB: 19,669,280 (12.3% of tail)
+  tail outputs whose value is below the cost of merely adding them as inputs at 20 sat/vB: 86,285,312 (54.0% of tail)
+
+Age of outputs since creation (blocks/52,560 = years): share of count / share of BTC in each set
+      90: <1y: 28.0%/39.0%  1-3y: 21.9%/19.5%  3-5y: 14.6%/ 7.9%  5-8y: 13.6%/ 9.2%  8-10y:  8.0%/ 5.7%  10-15y:  7.6%/ 6.2%  15y+:  6.3%/12.5%
+      98: <1y: 23.1%/37.6%  1-3y: 23.8%/19.9%  3-5y: 18.8%/ 8.8%  5-8y: 15.2%/ 9.7%  8-10y:  7.5%/ 5.8%  10-15y:  9.4%/ 6.5%  15y+:  2.2%/11.6%
+  tail98: <1y: 14.5%/22.9%  1-3y: 43.8%/25.1%  3-5y: 14.6%/18.3%  5-8y: 11.2%/14.5%  8-10y:  5.9%/ 9.9%  10-15y:  9.6%/ 8.3%  15y+:  0.4%/ 1.1%
+90% set: 273,671 outputs (35.5%) holding 6,069,241 BTC (33.6% of the set's value) have not moved in >=5 years; >=10 years: 107,167 outputs, 3,379,603 BTC (18.7%)
+90% set outputs that are still unspent coinbase outputs: 42,382 (1,754,567 BTC)
+value of the 90% set created in the last 3 years (recently active owners): 58.5% of its BTC, 49.9% of its outputs
+
+== 2(e). Keys public by script type AND untouched for years, 90% set (exact, from the dump) ==
+  >= 5y: 34,272 outputs, 1,715,552 BTC (9.5% of the 90% set's value); of which P2PK 34,270 outputs, 1,715,549 BTC
+  >= 10y: 34,272 outputs, 1,715,552 BTC (9.5% of the 90% set's value); of which P2PK 34,270 outputs, 1,715,549 BTC
+
+real	1m40.372s
+user	1m18.032s
+sys	0m21.643s
